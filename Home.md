@@ -1,0 +1,13 @@
+# Mini PC WRF Setup Wiki
+This wiki provides a general tutorial on how to setup and analyze a WRF simulation in an idealized condition.
+
+**Disclaimer**: This wiki is written by a student who just started learning how to use WRF, so minor mistakes or inefficient methods could potentially appears in this wiki
+
+## Setups
+* [Setting up Ubuntu environment on mini PC](https://github.com/TokyoTechGUC/miniguc/wiki/Setup)
+* [Installing a simple WRF model from scratch](https://github.com/TokyoTechGUC/miniguc/wiki/WRF)
+
+## Utility Scripts
+* [Data visualization](https://github.com/TokyoTechGUC/miniguc/wiki/Visualization)
+* [NetCDF file modification using python](https://github.com/TokyoTechGUC/miniguc/wiki/Modification)
+* [Utility scripts and commands](https://github.com/TokyoTechGUC/miniguc/wiki/Commands)
