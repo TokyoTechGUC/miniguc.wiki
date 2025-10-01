@@ -1,0 +1,13 @@
+# 🖥️ Useful Scripts
+## Weather data download
+```
+#!/bin/bash
+
+wget https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/ -O temp0.txt
+test=$(cat temp0.txt | grep -i "gfs\." | awk -F'[><]' '{print $3}'| tail -n 1)
+echo $test > download-log.txt
+wget https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/$test -O temp0.txt
+test=$(cat temp0.txt | grep -i 'href'| awk -F'[><]' '{print $3}'| tail -n 1 | xargs -I{} echo https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/${test}{}atmos/)
+wget ${test} -O temp0.txt
+cat temp0.txt | grep -i '\.pgrb2\.0p25' | grep -v 'idx' | grep -v '\.anl'| awk '!((NR+2)%3)' | sed -n -e '1,33p' | awk -F'[><]' '{print $3}' | xargs -I{} wget ${test}{}
+```
