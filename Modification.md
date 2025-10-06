@@ -121,5 +121,7 @@ This is the first file you should edit, as it reduce the workload of modifying o
 This is the file generated using data from `geo_em`. Normally you don't need to modify any particular value here as it is already covered by that. You can make the values all important variables uniform again as sometimes it doesn't get covered by `geo_em` modification
 
 ## WRF Input (`wrfinput`)
+This file, apart from `geo_em` and `met_em`, covers most atmospheric initial conditions such as temperature (`T`), pressure (`P`). You can check `scripts/edit-data/wrfinput.ju.py` if you want to get a general idea of which variables are modified in this stage of the file. (`list_variables()` and `plot_all_vars()` can help with visualizing the current state if you don't have `ncview`)
 
 ## WRF Boundary (`wrfbdy`)
+The file works similar to `wrfinput`, but the data is modified on the border of the area instead, so make sure to also modify this file if you want to keep things consistent with the simulation condition (uniform variables, remove variables, etc.). This file is also split up into multiple time interval, e.g. 3 hours interval, so you have to be careful to modify the value for every single interval.
