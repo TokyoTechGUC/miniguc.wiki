@@ -9,14 +9,13 @@ sudo apt-get install gfortran csh
 ```
 gcc --version
 ```
-* At the home directory (`~/`), create two directories with name `Build_WRF` and `TESTS`
+* At the home directory (`~/`), create a directory with name `tests`. This will be used for testing our dependencies
 ```
-mkdir Build_WRF
-mkdir TESTS
+mkdir tests
 ```
 * Go into `TESTS` directory, get the test .tar file and extract it
 ```
-cd TESTS
+cd ~/tests
 wget https://www2.mmm.ucar.edu/wrf/OnLineTutorial/compile_tutorial/tar_files/Fortran_C_tests.tar
 tar -xf *.tar && rm *.tar
 ```
@@ -57,21 +56,15 @@ Should show `SUCCESS csh test`, `SUCCESS perl test`, and `SUCCESS sh test`
 
 ## Building Libraries
 This one I'll be installing it using GNU/gcc (A mix of https://gist.github.com/bennyistanto/fb5dcfb1f9d9b3b8745e199523368a62 and https://forum.mmm.ucar.edu/threads/full-wrf-and-wps-installation-example-gnu.12385/)
-* Install dependencies (not sure if `libjson-c-dev` and `valgrind` are needed or not)
+* Install dependencies
 ```
-sudo apt-get install make
+sudo apt-get install make g++ m4 libtool-bin
 ```
-* More dependencies (We can't avoid getting a C++ compiler, I guess). Also, `m4` is for netcdf-c
+* Make a directory to store all the libraries needed for WRF and WPS
 ```
-sudo apt-get install g++ m4 libtool-bin
+mkdir libraries
 ```
-* Set up folder
-```
-cd ~/Build_WRF
-mkdir LIBRARIES
-cd LIBRARIES
-```
-* Set up environment, paste this thing into the file `~/.bashrc` (**important**: you probably don't want to reinstall every library like me)
+* Set up environment, paste this thing into `~/.bashrc` after everything else in that file (**important**: you probably don't want to reinstall every library like me)
 ```
 # WRF Configuration Setting
 # Compilers
@@ -82,8 +75,8 @@ export FCFLAGS="-m64"
 export F77=/usr/bin/gfortran
 export FFLAGS="-m64"
 # Directory
-export DIR=/home/<username>/Build_WRF/LIBRARIES
-export WRF_DIR=/home/<username>/Build_WRF/WRF
+export DIR=/home/<username>/libraries
+export WRF_DIR=/home/<username>/wrf
 export MPICH=$DIR/mpich
 export NETCDF=$DIR/netcdf
 export JASPERLIB=$DIR/grib2/lib
@@ -95,12 +88,13 @@ export LDFLAGS="-L$DIR/grib2/lib"
 export CPPFLAGS="-I$DIR/grib2/include"
 ```
 **make sure to change the `<username>` to your mini PC username** (on `DIR` and `WRF_DIR` lines) 
-* Exit the editor and run
+* Exit the editor and run this command to apply the new changes
 ```
 source ~/.bashrc
 ```
-* Next, get the installation files
+* Next, go into `libraries` directory and get the installation files
 ```
+cd ~/libraries
 wget https://github.com/pmodels/mpich/releases/download/v3.4.3/mpich-3.4.3.tar.gz
 wget https://www2.mmm.ucar.edu/wrf/OnLineTutorial/compile_tutorial/tar_files/zlib-1.2.11.tar.gz
 wget https://www2.mmm.ucar.edu/wrf/OnLineTutorial/compile_tutorial/tar_files/libpng-1.2.50.tar.gz
@@ -110,7 +104,12 @@ wget https://github.com/Unidata/netcdf-c/archive/refs/tags/v4.8.1.tar.gz -O netc
 wget https://github.com/Unidata/netcdf-fortran/archive/refs/tags/v4.5.4.tar.gz -O netcdf-fortran-4.5.4.tar.gz
 ```
 
-* Next, it is recommended to install these libraries with these order. Some of them are dependent on each other
+* Next, it is recommended to install these libraries with these following order below. Some of them are dependent on each other
+* Note that `make -j 4`, you can change the number `4` to any number of cpu cores you want to use (recommended to be as many as possible). To check the number of cores, you can run
+```
+grep 'cpu cores' /proc/cpuinfo | uniq
+```
+
 ### mpich
 #### Command
 ```
@@ -127,11 +126,6 @@ cd ..
 ```
 export PATH=$DIR/mpich/bin:$PATH
 ```
-#### Remarks
-* ~~It's going to take some time to compile (around 10-20 minutes), take your time and go make a coffee or something~~
-    * Nevermind, the `-j <#cores>` flag allows you to utilize more cores. To check the number of cores, please use `nproc` command
-* ~~Make sure to put `--disable-cxx` flag when running `./configure`, we're not going to use C++ here~~ This is going to somewhat break the mpich, so don't do it
-    * At some point when we install `hdf5`, we'll need C++ compiler anyway. Maybe we don't have to do that
 
 ### zlib
 #### Command
@@ -203,9 +197,9 @@ cd ..
 #### Prerequisites
 * Go to `.bashrc`, change this
 ```
-export LD_LIBRARY_PATH=$DIR/grib2/lib:$LD_LIBRARY_PATH
-export LDFLAGS="-L$DIR/grib2/lib"
 export CPPFLAGS="-I$DIR/grib2/include"
+export LDFLAGS="-L$DIR/grib2/lib"
+export LD_LIBRARY_PATH=$DIR/grib2/lib:$LD_LIBRARY_PATH
 ```
 to this (yes, now you are allowed to change it)
 ```
@@ -240,9 +234,9 @@ rm *.tar.gz
 ```
 
 ## Library Compatibility Tests
-* Go to `TESTS` directory
+* Go to `tests` directory
 ```
-cd ~/TESTS
+cd ~/tests
 ```
 * Get the test files + setup
 ```
@@ -272,17 +266,25 @@ mpirun ./a.out
 should show `SUCCESS test 1 fortran + c + netcdf + mpi`
 
 ## Building WRF
-* Move to `Build_WRF` directory
+* Move to home (`~`) directory
 ```
-cd ~/Build_WRF
+cd ~
 ```
-* Clone into the repository
+* Clone into the WRF v4.6 repository, by this wiki naming convention, we want to clone it as a lowercase `wrf` name too.
 ```
-git clone https://github.com/wrf-model/WRF
+git clone https://github.com/wrf-model/WRF wrf
+cd wrf
+git switch release-v4.6.0
 ```
-* Go into WRF directory and create a configuration file by running the command `./configure`
+* In order to make a clean structure of how we manage the model, let's keep this WRF as a source (pre-compiled) version, and make another place to put a different models there. This first one we'll try compiling will be called a `real` model
 ```
-cd WRF
+cd ~
+mkdir models
+cp -r ~/wrf ~/models/real
+```
+* Go into `real` WRF directory and create a configuration file by running the command `./configure`
+```
+cd ~/models/real
 ./configure
 ```
 * My assumption is we want to use Distributed-memory Parallelism for GNU (ref: https://gist.github.com/bennyistanto/fb5dcfb1f9d9b3b8745e199523368a62#5-building-wrf), **So, pick option 34, then select nesting options as 1**
@@ -303,11 +305,12 @@ cd WRF
  em_scm_xy (1d ideal case)
 ```
 * run the `./compile` command with one of the options. In this case I'll be using `em_real`. Before running, feel free to check the section about using `tmux` below
-```
-./compile -j 10 em_real
-```
+
 **Note**: `-j <cores>` is to specify how many cpu cores do we want to use. To check the number of cores, use `nproc` command
 (It says that the compilation will take about 20-30 minutes. Let's see how fast it's going to be with 10 cores 😈) --> took like 5-10 minutes, I think
+```
+./compile -j 4 em_real
+```
 
 **Note 2**: If you want to compile a different option, make sure to run the `./clean` command first
 
@@ -334,24 +337,26 @@ tmux attach
 ```
 * Check if the compilation is completed by looking for the .exe files
 ```
-ls -ls ~/WRF/main/*.exe
+ls -ls ~/models/real/*.exe
 ```
 You should find `wrf.exe`, `real.exe`, `ndown.exe`, and `tc.exe` (`wrf.exe` and `idea.exe` for idealized case)
 
 ## Building WPS
 * Clone the WPS repository into `Build_WRF` directory
 ```
-git clone https://github.com/wrf-model/WPS.git
+cd ~
+git clone https://github.com/wrf-model/WPS.git wps
 ```
 * Make sure the directory is clean by running
 ```
+cd wps
 ./clean
 ```
 * Set the environment variables, don't forget to change `<username>`
 ```
 export JASPERLIB=$DIR/grib2/lib
 export JASPERINC=$DIR/grib2/include
-export WRF_DIR=/home/<username>/Build_WRF/WRF
+export WRF_DIR=/home/<username>/models/real
 ```
 * Run configure
 ```
@@ -364,26 +369,28 @@ export WRF_DIR=/home/<username>/Build_WRF/WRF
 * Make sure you have `geogrid.exe`, `ungrib.exe`, and `metgrid.exe` in the directory
 
 ## Static Geography Data
-* Navigate back to `Build_WRF` and download the file (it's pretty big so be careful)
+* Navigate back to home (`~`) and download the file (it's pretty big so be careful)
 ```
-cd ~/Build_WRF
+cd ~
 wget https://www2.mmm.ucar.edu/wrf/src/wps_files/geog_high_res_mandatory.tar.gz
 ```
-* Unzip the file (Again, it's large so be careful)
+* Unzip the file (Again, it's large so be careful). Again, rename the file to follow naming convention.
 ```
 gunzip *.tar.gz
 tar -xf *.tar
+mv WPS_GEOG wps-geog
 ```
-* Then, change the config in `WPS/namelist.wps`
+* Then, change the config in `WPS/namelist.wps` (Personally I use `vim`, but you can use `nano` or your text editor of choice)
 ```
-vim WPS/namelist.wps
+vim ~/wps/namelist.wps
 ```
 Change the `geog_data_path` to this, make sure to change `<username>` to your mini PC username
 ```
-geog_data_path = ´/home/<username>/Build_WRF/WPS_GEOG´
+geog_data_path = ´/home/<username>/wps-geog´
 ```
 * Feel free to remove the .tar file after this
 ```
+cd ~
 rm *.tar
 ```
 
@@ -393,23 +400,23 @@ rm *.tar
 * Select `00` then `atmos`
 * Find file with format `gfs.t00z.pgrb2.0p25.fXXX`, that's the one used in the example (probably)
 * Right-click then copy link of that file
-* Go back to `~/Build_WRF` directory, make a directory call `DATA`
+* Go back to home (`~`) directory, make a directory call `data`
 ```
-cd ~/Build_WRF
-mkdir DATA
-cd DATA
+mkdir data
+cd data
 ```
 * Use `wget` command to get the file. Note that it's super slow (maybe bad network from that side, which is understandable)
+* Take a look at `download-data.sh` in the `scripts` directory, it is a good automation to bulk download many files at once (will add into this tutorial later)
 ```
 wget <copied link>
 ```
-* Done! Don't forget to change the config `namelist.wps` in `Build_WRF/WPS` (Start date and end date)
+* Done! Don't forget to change the config `namelist.wps` in `wps` (`start_date` and `end_date`)
 
 ## Running WPS and WRF
 ### Running WPS
 * Navigate to WPS directory
 ```
-cd ~/Build_WRF/WPS
+cd ~/wps
 ```
 * Make sure you have set `geog_data_path` in `namelist.wps`, then run
 ```
@@ -435,11 +442,11 @@ ln -sf ungrib/Variable_Tables/Vtable.GFS Vtable
 ### Running WRF
 * Navigate to the running area of WRF (can also go to `WRF/run`, please check with the official tutorial)
 ```
-cd ~/Build_WRF/WRF/test/em_real
+cd ~/models/real
 ```
 * Make symlink with the generated file from WPS
 ```
-ln -sf ~/Build_WRF/WPS/met_em* .
+ln -sf ~/wps/met_em* .
 ```
 * Configure `namelist.input` to the correct start/end date and time just like `namelist.wps`, then run the "real" program (according to them). In ideal case, you omit mpirun and only call `./ideal.exe`, or use only `-np 1` in the parameter. (Somehow, at least 2D idealized case can only use 1 processing core)
 ```
