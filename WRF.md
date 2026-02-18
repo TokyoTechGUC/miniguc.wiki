@@ -75,8 +75,8 @@ export FCFLAGS="-m64"
 export F77=/usr/bin/gfortran
 export FFLAGS="-m64"
 # Directory
-export DIR=/home/<username>/libraries
-export WRF_DIR=/home/<username>/wrf
+export DIR=$HOME/libraries
+export WRF_DIR=$HOME/models/real
 export MPICH=$DIR/mpich
 export NETCDF=$DIR/netcdf
 export JASPERLIB=$DIR/grib2/lib
@@ -87,7 +87,6 @@ export LD_LIBRARY_PATH=$DIR/grib2/lib:$LD_LIBRARY_PATH
 export LDFLAGS="-L$DIR/grib2/lib"
 export CPPFLAGS="-I$DIR/grib2/include"
 ```
-**make sure to change the `<username>` to your mini PC username** (on `DIR` and `WRF_DIR` lines) 
 * Exit the editor and run this command to apply the new changes
 ```
 source ~/.bashrc
@@ -342,21 +341,16 @@ ls -ls ~/models/real/*.exe
 You should find `wrf.exe`, `real.exe`, `ndown.exe`, and `tc.exe` (`wrf.exe` and `idea.exe` for idealized case)
 
 ## Building WPS
-* Clone the WPS repository into `Build_WRF` directory
+* Clone the WPS with the name `wps`. Version 4.6 will be used.
 ```
 cd ~
 git clone https://github.com/wrf-model/WPS.git wps
+git switch release-v4.6.0
 ```
 * Make sure the directory is clean by running
 ```
 cd wps
 ./clean
-```
-* Set the environment variables, don't forget to change `<username>`
-```
-export JASPERLIB=$DIR/grib2/lib
-export JASPERINC=$DIR/grib2/include
-export WRF_DIR=/home/<username>/models/real
 ```
 * Run configure
 ```
@@ -440,11 +434,23 @@ ln -sf ungrib/Variable_Tables/Vtable.GFS Vtable
 ```
 
 ### Running WRF
-* Navigate to the running area of WRF (can also go to `WRF/run`, please check with the official tutorial)
+* In order to make the WRF simulations more organized you can create a new directory called `runs`
 ```
-cd ~/models/real
+cd ~
+mkdir runs
 ```
-* Make symlink with the generated file from WPS
+* Create a template for each run to make things easier later on. You can take the template from WRF itself
+```
+cp -r ~/models/real/run ~/runs/run-template
+```
+* Symbolic links should then be created for necessary binary files. This example is when you want to use a `real` model. For other models, you'll need to change the source of your symbolic links
+```
+cd ~/runs/run-template
+ln -sf wrf.exe $HOME/models/real/main/wrf.exe
+ln -sf real.exe $HOME/models/real/main/real.exe
+ln -sf tc.exe $HOME/models/real/main/tc.exe
+```
+* In the same directory, make a symbolic link with the generated file from WPS
 ```
 ln -sf ~/wps/met_em* .
 ```
@@ -452,7 +458,7 @@ ln -sf ~/wps/met_em* .
 ```
 mpirun -np 1 ./real.exe
 ```
-* Check if it is running correctly by looking at the tail of `rsl` files. It should show something along the line of `SUCCESS` + `wrfbdy_d01` and `wrfinput_d0*` files
+* Check if it is running correctly by looking at the tail of `rsl` files. It should show something along the line of `SUCCESS`, and there should be files named `wrfbdy_d01` and `wrfinput_d0*` in the directory
 ```
 tail rsl.error.0000
 ```
@@ -524,3 +530,4 @@ Make sure that you are compiling **only one model** in one repository (it cannot
 > ideal: error opening wrfinput for writing
 
 In ideal case, `mpirun` cannot be used (as it is not running in parallel)
+

@@ -1,7 +1,7 @@
 # ✏️ Data Modification
 This section is important for people who wants to create a custom scenario for their simulation: e.g. seabreeze
 
-The main tool that will be used for modifications are `python` with mostly the dependencies of `netCDF4` module
+The main tool that will be used for modifications are `python` with mostly the dependencies of `netCDF4` module. **Make sure to [install all the necessary dependencies](https://github.com/TokyoTechGUC/miniguc/wiki/Python-Setup) before working on these scripts**
 
 The modifications will be done in 4 layers: `geo_em`, `met_em`, `wrfinput`, `wrfbdy` which some of them are dependent on another, so each file might only requires a few modifications
 
