@@ -276,6 +276,8 @@ cd wrf
 git switch release-v4.6.0
 ```
 * In order to make a clean structure of how we manage the model, let's keep this WRF as a source (pre-compiled) version, and make another place to put a different models there. This first one we'll try compiling will be called a `real` model
+
+This is useful because when you want to create more models, you can just add it to this directory (with a small trade-off of more storage space).
 ```
 cd ~
 mkdir models
@@ -305,14 +307,12 @@ cd ~/models/real
 ```
 * run the `./compile` command with one of the options. In this case I'll be using `em_real`. Before running, feel free to check the section about using `tmux` below
 
-**Note**: `-j <cores>` is to specify how many cpu cores do we want to use. To check the number of cores, use `nproc` command
-(It says that the compilation will take about 20-30 minutes. Let's see how fast it's going to be with 10 cores 😈) --> took like 5-10 minutes, I think
+**Note**: `-j <cores>` is to specify how many cpu cores do we want to use. To check the number of cores, use `nproc` command. For 12 cores of i7-14XXX Intel CPU, it will take about 5-10 minutes.
 ```
 ./compile -j 4 em_real
 ```
 
 **Note 2**: If you want to compile a different option, make sure to run the `./clean` command first
-
 
 ### (Optional) Using tmux
 If you want to run the compilation in the background and do something else, consider using `tmux`. It allows you to actually keep the process running even after you disconnected from ssh
@@ -400,79 +400,18 @@ mkdir data
 cd data
 ```
 * Use `wget` command to get the file. Note that it's super slow (maybe bad network from that side, which is understandable)
-* Take a look at `download-data.sh` in the `scripts` directory, it is a good automation to bulk download many files at once (will add into this tutorial later)
+
+**Remark**: Take a look at `download-data.sh` in the `scripts` directory, it is a good automation to bulk download many files at once. Check out [this page](https://github.com/TokyoTechGUC/miniguc/wiki/Commands#weather-data-download)
 ```
 wget <copied link>
 ```
 * Done! Don't forget to change the config `namelist.wps` in `wps` (`start_date` and `end_date`)
 
-## Running WPS and WRF
-### Running WPS
-* Navigate to WPS directory
-```
-cd ~/wps
-```
-* Make sure you have set `geog_data_path` in `namelist.wps`, then run
-```
-./geogrid.exe
-```
-* At this point you'll have `geo_em.d0*.nc`. Link the data files
-```
-./link_grib.csh ~/Build_WRF/DATA/
-```
-* Link to the correct Vtable
-```
-ln -sf ungrib/Variable_Tables/Vtable.GFS Vtable
-```
-* Run ungrib exe (You should now have files with the prefix "FILE")
-```
-./ungrib.exe
-```
-* Run metgrid (You should now have files with the prefix `met_em*` after the command)
-```
-./metgrid.exe
-```
+### Running A WRF Simulation
+Check out the [tutorial on how to run WPS and WRF](https://github.com/TokyoTechGUC/miniguc/wiki/Running-WRF)
 
-### Running WRF
-* In order to make the WRF simulations more organized you can create a new directory called `runs`
-```
-cd ~
-mkdir runs
-```
-* Create a template for each run to make things easier later on. You can take the template from WRF itself
-```
-cp -r ~/models/real/run ~/runs/run-template
-```
-* Symbolic links should then be created for necessary binary files. This example is when you want to use a `real` model. For other models, you'll need to change the source of your symbolic links
-```
-cd ~/runs/run-template
-ln -sf wrf.exe $HOME/models/real/main/wrf.exe
-ln -sf real.exe $HOME/models/real/main/real.exe
-ln -sf tc.exe $HOME/models/real/main/tc.exe
-```
-* In the same directory, make a symbolic link with the generated file from WPS
-```
-ln -sf ~/wps/met_em* .
-```
-* Configure `namelist.input` to the correct start/end date and time just like `namelist.wps`, then run the "real" program (according to them). In ideal case, you omit mpirun and only call `./ideal.exe`, or use only `-np 1` in the parameter. (Somehow, at least 2D idealized case can only use 1 processing core)
-```
-mpirun -np 1 ./real.exe
-```
-* Check if it is running correctly by looking at the tail of `rsl` files. It should show something along the line of `SUCCESS`, and there should be files named `wrfbdy_d01` and `wrfinput_d0*` in the directory
-```
-tail rsl.error.0000
-```
-* To run WRF, type something similar to (Again, in ideal case, no need to use `mpirun`)
-```
-mpirun -np 8 ./wrf.exe
-```
-* Similarly, you can check the results of it
-```
-tail rsl.error.0000
-```
-
-### Building Other Utilities
-* Build miniconda3, refers to https://docs.anaconda.com/miniconda/install/#quick-command-line-install for installation
+### (Optional) Building Other Utilities
+* To build python dependencies for `netCDF4`, `wrf-python`, etc, check out [the tutorial on how to install python dependencies for working with WRF](https://github.com/TokyoTechGUC/miniguc/wiki/Python-Setup)
 * Install x11 in ubuntu
 ```
 sudo apt install x11-apps

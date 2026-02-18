@@ -5,6 +5,8 @@ The main tool that will be used for modifications are `python` with mostly the d
 
 The modifications will be done in 4 layers: `geo_em`, `met_em`, `wrfinput`, `wrfbdy` which some of them are dependent on another, so each file might only requires a few modifications
 
+*Remark: There are modification scripts provided in this repository, but make sure to create a directory called `modified-files` in the home (`~`) of the mini PC before using it, i.e. `mkdir ~/modified-files`, this is the mistake from my part*
+
 ## General Idea
 To "make" a valid netcdf file that isn't corrupted after the changes, we consider these three steps
 1. Copy file attributes + some modifications

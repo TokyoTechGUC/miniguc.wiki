@@ -1,4 +1,4 @@
-# Python Environment Setup
+# ⌨️ Python Environment Setup
 For this setup, I'll mostly use `pip` with virtual environment to manage all the modules. Note that `conda` is also a valid alternative for installing them, but the instructions for `conda` will not be provided in here.
 
 * Install python virtual environment

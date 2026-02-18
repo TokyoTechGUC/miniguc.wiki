@@ -1,5 +1,5 @@
 # 🏬 Urban Parameters Installation
-This tutorial is a simplified version of (this document)[https://urbanclimate.tse.ens.titech.ac.jp/database/slucm_distributed_drags_manual.pdf] provided by Satoru and Prof. Alvin.
+This tutorial is a simplified version of [this document](https://urbanclimate.tse.ens.titech.ac.jp/database/slucm_distributed_drags_manual.pdf) provided by Satoru and Prof. Alvin.
 
 The data we'll be using is also from the same place
 
