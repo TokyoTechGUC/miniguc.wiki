@@ -3,16 +3,19 @@ This wiki provides a general tutorial on how to setup and analyze a WRF simulati
 
 **Disclaimer**: This wiki is written by a student who just started learning how to use WRF, so minor mistakes or inefficient methods could potentially appears in this wiki
 
-## Setups
+## 🛠️ Setups
 * [Setting up Ubuntu environment on mini PC](https://github.com/TokyoTechGUC/miniguc/wiki/Setup)
 * [Installing a simple WRF model from scratch](https://github.com/TokyoTechGUC/miniguc/wiki/WRF)
 * [Installing urban parameters into WRF](https://github.com/TokyoTechGUC/miniguc/wiki/Urban-Params)
 * [Installing python dependencies for modification and visualization scripts](https://github.com/TokyoTechGUC/miniguc/wiki/Python-Setup)
 
-## Running A Simulation
+## 🌨️ Running A Simulation
 Check out [how to run WPS and WRF](https://github.com/TokyoTechGUC/miniguc/wiki/Running-WRF)
 
-## Utility Scripts
+## 🍬 Utility Scripts
 * [Data visualization](https://github.com/TokyoTechGUC/miniguc/wiki/Visualization)
 * [NetCDF file modification using python](https://github.com/TokyoTechGUC/miniguc/wiki/Modification)
 * [Utility scripts and commands](https://github.com/TokyoTechGUC/miniguc/wiki/Commands)
+
+## 🐞 Bugs
+For bugs that I mostly found during my trial and error, you can check them out in [Debug](https://github.com/TokyoTechGUC/miniguc/wiki/Debug) section
