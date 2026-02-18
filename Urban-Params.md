@@ -54,8 +54,6 @@ rm *.tar.gz
 geog_data_res = '30s+modis_2010+y2010_urb+cgls_veg+y2010_ahe'
 ```
 
-### Common Bugs
-> Optional fields not processed by geogrid.
-
-This happened to me with urban parameters. Check your syntax on `geog_data_res` that you didn't typed `+` as '_'
+## Common Bugs
+Check out [common bugs](https://github.com/TokyoTechGUC/miniguc/wiki/Debug) to see if anything went wrong
 
