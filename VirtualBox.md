@@ -2,8 +2,8 @@
 ## What is this?
 As an addition to my independent research project, I created a virtualbox of my mini PC to put it in this SSD so that people can use it to run on any operating system.
 
-* username: `guc`
-* password: `4376`
+* username: `****`
+* password: `****`
 
 ## How to use it?
 * Install Oracle VirtualBox (https://www.oracle.com/virtualization/technologies/vm/downloads/virtualbox-downloads.html).
