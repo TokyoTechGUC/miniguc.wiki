@@ -7,6 +7,7 @@ As an addition to my independent research project, I created a virtualbox of my 
 
 ## How to use it?
 * Install Oracle VirtualBox (https://www.oracle.com/virtualization/technologies/vm/downloads/virtualbox-downloads.html).
+* Download the virtual machine files from here http://131.112.80.204/opendap/public/vm/contents.html
 * In the program, click "Open" and select `miniguc/miniguc.vbox` from this SSD.
 * Configure the amount of RAM and CPU cores you want to use.
 * The model is ready!
