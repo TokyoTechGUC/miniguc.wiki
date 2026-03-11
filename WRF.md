@@ -101,7 +101,6 @@ export LDFLAGS="-L$DIR/grib2/lib"
 export CPPFLAGS="-I$DIR/grib2/include"
 ```
 ARM
-x86
 ```
 # WRF Configuration Setting
 # Compilers
@@ -148,7 +147,7 @@ grep 'cpu cores' /proc/cpuinfo | uniq
 
 ### mpich
 #### Command
-x86
+* x86
 ```
 tar xzvf mpich-3.4.3.tar.gz
 cd mpich-3.4.3
@@ -159,7 +158,7 @@ make install
 export PATH=$DIR/mpich/bin:$PATH
 cd ..
 ```
-ARM
+* ARM
 ```
 tar xzvf mpich-3.4.3.tar.gz
 cd mpich-3.4.3
