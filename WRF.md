@@ -1,5 +1,7 @@
 # ⚙️ Setting Up WRF
 Everything will be followed from https://www2.mmm.ucar.edu/wrf/OnLineTutorial/compilation_tutorial.php
+
+The installation sometimes will be different between `x86` and `ARM` architecture. To really simplify things, follow **x86 for Windows/Linux** and **ARM for macOS**. (More accurately, please check your CPU architecture)
 ## System Environment Tests
 * Install `gfortran` and `csh` package (also `gcc`, `cpp`, and `perl` if you don't have one, check by using command `which <package name>`)
 ```
@@ -37,7 +39,15 @@ gcc TEST_3_c_only.c && ./a.out
 ```
 Should show `SUCCESS test 3 c only`
 
-* **Test 4**: Fortran Calling a C Function
+* **Test 4**: Fortran Calling a C Function 
+x86
+```
+gcc -c -m64 TEST_4_fortran+c_c.c
+gfortran -c -m64 TEST_4_fortran+c_f.f90
+gfortran -m64 TEST_4_fortran+c_f.o TEST_4_fortran+c_c.o
+./a.out
+```
+ARM
 ```
 gcc -c -m64 TEST_4_fortran+c_c.c
 gfortran -c -m64 TEST_4_fortran+c_f.f90
@@ -62,9 +72,11 @@ sudo apt-get install make g++ m4 libtool-bin
 ```
 * Make a directory to store all the libraries needed for WRF and WPS
 ```
-mkdir libraries
+mkdir ~/libraries
 ```
 * Set up environment, paste this thing into `~/.bashrc` after everything else in that file (**important**: you probably don't want to reinstall every library like me)
+
+x86
 ```
 # WRF Configuration Setting
 # Compilers
@@ -74,6 +86,30 @@ export FC=/usr/bin/gfortran
 export FCFLAGS="-m64"
 export F77=/usr/bin/gfortran
 export FFLAGS="-m64"
+# Directory
+export DIR=$HOME/libraries
+export WRF_DIR=$HOME/models/real
+export MPICH=$DIR/mpich
+export NETCDF=$DIR/netcdf
+export JASPERLIB=$DIR/grib2/lib
+export JASPERINC=$DIR/grib2/include
+export PATH=$DIR/grib2/bin:$MPICH/bin:$NETCDF/bin:$PATH
+# Libraries
+export LD_LIBRARY_PATH=$DIR/grib2/lib:$LD_LIBRARY_PATH
+export LDFLAGS="-L$DIR/grib2/lib"
+export CPPFLAGS="-I$DIR/grib2/include"
+```
+ARM
+x86
+```
+# WRF Configuration Setting
+# Compilers
+export CC=/usr/bin/gcc
+export CXX=/usr/bin/g++
+export FC=/usr/bin/gfortran
+export FCFLAGS=""
+export F77=/usr/bin/gfortran
+export FFLAGS=""
 # Directory
 export DIR=$HOME/libraries
 export WRF_DIR=$HOME/models/real
@@ -111,11 +147,23 @@ grep 'cpu cores' /proc/cpuinfo | uniq
 
 ### mpich
 #### Command
+x86
 ```
 tar xzvf mpich-3.4.3.tar.gz
 cd mpich-3.4.3
 export FFLAGS=-fallow-argument-mismatch
 ./configure --prefix=$DIR/mpich --with-device=ch3:nemesis --enable-fast=all,O3 --disable-float --enable-threads=multiple
+make -j 4 2>&1
+make install
+export PATH=$DIR/mpich/bin:$PATH
+cd ..
+```
+ARM
+```
+tar xzvf mpich-3.4.3.tar.gz
+cd mpich-3.4.3
+export FFLAGS=-fallow-argument-mismatch
+./configure --prefix=$DIR/mpich --with-device=ch3:nemesis --enable-fast=all,O3 --disable-float --enable-threads=multiple --build=arm
 make -j 4 2>&1
 make install
 export PATH=$DIR/mpich/bin:$PATH
@@ -128,6 +176,7 @@ export PATH=$DIR/mpich/bin:$PATH
 
 ### zlib
 #### Command
+* x86
 ```
 tar xzvf zlib-1.2.11.tar.gz
 cd zlib-1.2.11
@@ -136,13 +185,32 @@ make -j 4
 make install
 cd ..
 ```
+* ARM
+```
+tar xzvf zlib-1.2.11.tar.gz
+cd zlib-1.2.11
+./configure --prefix=$DIR/grib2 --build=arm
+make -j 4 
+make install
+cd ..
+```
 
 ### libpng
 #### Command
+* x86
 ```
 tar xzvf libpng-1.2.50.tar.gz
 cd libpng-1.2.50
 ./configure --prefix=$DIR/grib2
+make -j 4 
+make install
+cd ..
+```
+* ARM
+```
+tar xzvf libpng-1.2.50.tar.gz
+cd libpng-1.2.50
+./configure --prefix=$DIR/grib2 --build=arm
 make -j 4 
 make install
 cd ..
@@ -152,6 +220,7 @@ cd ..
 
 ### jasper
 #### Command
+* x86
 ```
 tar xzvf jasper-1.900.1.tar.gz
 cd jasper-1.900.1
@@ -160,13 +229,32 @@ make -j 4
 make install
 cd ..
 ```
+* ARM
+```
+tar xzvf jasper-1.900.1.tar.gz
+cd jasper-1.900.1
+./configure --prefix=$DIR/grib2 --build=arm
+make -j 4
+make install
+cd ..
+```
 
 ### hdf5
 #### Command
+* x86
 ```
 tar xzvf hdf5-1.12.0.tar.gz
 cd hdf5-1.12.0
 ./configure --prefix=$DIR/grib2 --with-zlib=$DIR/grib2 --enable-hl --enable-fortran
+make -j 4 
+make install
+cd ..
+```
+* ARM
+```
+tar xzvf hdf5-1.12.0.tar.gz
+cd hdf5-1.12.0
+./configure --prefix=$DIR/grib2 --with-zlib=$DIR/grib2 --enable-hl --enable-fortran --build=arm
 make -j 4 
 make install
 cd ..
@@ -176,6 +264,7 @@ cd ..
 
 ### netcdf-c
 #### Command
+* x86
 ```
 tar xzvf netcdf-c-4.8.1.tar.gz
 cd netcdf-c-4.8.1
@@ -183,6 +272,19 @@ CPPFLAGS=-I$DIR/grib2/include LDFLAGS=-L$DIR/grib2/lib ./configure \
 --prefix=$DIR/netcdf --with-hdf5=$DIR/grib2 --disable-dap \
 --enable-netcdf-4 --enable-netcdf4 --enable-shared --enable-static \
 --enable-large-file-tests  --enable-hdf5 --enable-nczarr
+make -j 4
+make install
+libtool --finish $DIR/netcdf/lib
+cd ..
+```
+* ARM
+```
+tar xzvf netcdf-c-4.8.1.tar.gz
+cd netcdf-c-4.8.1
+CPPFLAGS=-I$DIR/grib2/include LDFLAGS=-L$DIR/grib2/lib ./configure \
+--prefix=$DIR/netcdf --with-hdf5=$DIR/grib2 --disable-dap \
+--enable-netcdf-4 --enable-netcdf4 --enable-shared --enable-static \
+--enable-large-file-tests  --enable-hdf5 --enable-nczarr --build=arm
 make -j 4
 make install
 libtool --finish $DIR/netcdf/lib
@@ -213,6 +315,7 @@ source ~/.bashrc
 ```
 
 #### Command
+* x86
 ```
 tar xzvf netcdf-fortran-4.5.4.tar.gz
 cd netcdf-fortran-4.5.4
@@ -220,6 +323,18 @@ CPPFLAGS="-I$DIR/netcdf/include -I$DIR/grib2/include" \
 LDFLAGS="-L$DIR/netcdf/lib -L$DIR/grib2/lib" \
 ./configure --prefix=$DIR/netcdf --enable-shared --enable-static \
 --enable-large-file-tests --disable-fortran-type-check
+make -j 4
+make install
+cd ..
+```
+* ARM
+```
+tar xzvf netcdf-fortran-4.5.4.tar.gz
+cd netcdf-fortran-4.5.4
+CPPFLAGS="-I$DIR/netcdf/include -I$DIR/grib2/include" \
+LDFLAGS="-L$DIR/netcdf/lib -L$DIR/grib2/lib" \
+./configure --prefix=$DIR/netcdf --enable-shared --enable-static \
+--enable-large-file-tests --disable-fortran-type-check --build=arm
 make -j 4
 make install
 cd ..
