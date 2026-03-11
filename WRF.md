@@ -50,9 +50,9 @@ gfortran -m64 TEST_4_fortran+c_f.o TEST_4_fortran+c_c.o
 ```
 ARM
 ```
-gcc -c -m64 TEST_4_fortran+c_c.c
-gfortran -c -m64 TEST_4_fortran+c_f.f90
-gfortran -m64 TEST_4_fortran+c_f.o TEST_4_fortran+c_c.o
+gcc -c TEST_4_fortran+c_c.c
+gfortran -c TEST_4_fortran+c_f.f90
+gfortran TEST_4_fortran+c_f.o TEST_4_fortran+c_c.o
 ./a.out
 ```
 Should show `SUCCESS test 4 fortran calling c`
