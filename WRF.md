@@ -39,7 +39,8 @@ gcc TEST_3_c_only.c && ./a.out
 ```
 Should show `SUCCESS test 3 c only`
 
-* **Test 4**: Fortran Calling a C Function 
+* **Test 4**: Fortran Calling a C Function
+
 x86
 ```
 gcc -c -m64 TEST_4_fortran+c_c.c
