@@ -254,6 +254,7 @@ cd ..
 
 ### netcdf-c
 #### Command
+* x86
 ```
 tar xzvf netcdf-c-4.8.1.tar.gz
 cd netcdf-c-4.8.1
@@ -261,6 +262,19 @@ CPPFLAGS=-I$DIR/grib2/include LDFLAGS=-L$DIR/grib2/lib ./configure \
 --prefix=$DIR/netcdf --with-hdf5=$DIR/grib2 --disable-dap \
 --enable-netcdf-4 --enable-netcdf4 --enable-shared --enable-static \
 --enable-large-file-tests  --enable-hdf5 --enable-nczarr
+make -j 4
+make install
+libtool --finish $DIR/netcdf/lib
+cd ..
+```
+* ARM
+```
+tar xzvf netcdf-c-4.8.1.tar.gz
+cd netcdf-c-4.8.1
+CPPFLAGS=-I$DIR/grib2/include LDFLAGS=-L$DIR/grib2/lib ./configure \
+--prefix=$DIR/netcdf --with-hdf5=$DIR/grib2 --disable-dap \
+--enable-netcdf-4 --enable-netcdf4 --enable-shared --enable-static \
+--enable-large-file-tests  --enable-hdf5 --enable-nczarr --build=arm
 make -j 4
 make install
 libtool --finish $DIR/netcdf/lib
@@ -291,6 +305,7 @@ source ~/.bashrc
 ```
 
 #### Command
+* x86
 ```
 tar xzvf netcdf-fortran-4.5.4.tar.gz
 cd netcdf-fortran-4.5.4
@@ -298,6 +313,18 @@ CPPFLAGS="-I$DIR/netcdf/include -I$DIR/grib2/include" \
 LDFLAGS="-L$DIR/netcdf/lib -L$DIR/grib2/lib" \
 ./configure --prefix=$DIR/netcdf --enable-shared --enable-static \
 --enable-large-file-tests --disable-fortran-type-check
+make -j 4
+make install
+cd ..
+```
+* ARM
+```
+tar xzvf netcdf-fortran-4.5.4.tar.gz
+cd netcdf-fortran-4.5.4
+CPPFLAGS="-I$DIR/netcdf/include -I$DIR/grib2/include" \
+LDFLAGS="-L$DIR/netcdf/lib -L$DIR/grib2/lib" \
+./configure --prefix=$DIR/netcdf --enable-shared --enable-static \
+--enable-large-file-tests --disable-fortran-type-check --build=arm
 make -j 4
 make install
 cd ..
