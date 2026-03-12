@@ -2,6 +2,9 @@
 Everything will be followed from https://www2.mmm.ucar.edu/wrf/OnLineTutorial/compilation_tutorial.php
 
 The installation sometimes will be different between `x86` and `ARM` architecture. To really simplify things, follow **x86 for Windows/Linux** and **ARM for macOS**. (More accurately, please check your CPU architecture)
+
+The instructions herein have been successfully implemented in Ubuntu 24.04.
+
 ## System Environment Tests
 * Install `gfortran` and `csh` package (also `gcc`, `cpp`, and `perl` if you don't have one, check by using command `which <package name>`)
 ```
