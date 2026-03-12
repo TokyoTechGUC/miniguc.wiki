@@ -297,7 +297,7 @@ to this (yes, now you are allowed to change it)
 export CPPFLAGS="-I$DIR/netcdf/include -I$DIR/grib2/include"
 export LDFLAGS="-L$DIR/netcdf/lib -L$DIR/grib2/lib"
 export LD_LIBRARY_PATH=$DIR/netcdf/lib:$DIR/grib2/lib:$LD_LIBRARY_PATH
-export LIBS=$(nc-config --libs)
+export LIBS="-lnetcdf -lz -lhdf5_hl -lhdf5 -lm"
 ```
 * Don't forget to update the config
 ```
