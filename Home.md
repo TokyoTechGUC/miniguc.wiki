@@ -9,9 +9,10 @@ This wiki provides a general tutorial on how to setup and analyze a WRF simulati
 * Installing urban parameters into WRF [[Link](https://github.com/TokyoTechGUC/miniguc/wiki/Urban-Params)]
 * Installing python dependencies for modification and visualization scripts [[Link](https://github.com/TokyoTechGUC/miniguc/wiki/Python-Setup)]
 
-## 🌨️ I already have WRF and WPS installed
+## 👍 I already have WRF and WPS installed
 * If you don't have geographic and real-time climate data yet, you can check download guide from this section onwards [[Link](https://github.com/TokyoTechGUC/miniguc/wiki/WRF#static-geography-data)]
-* Once you downloaded all the data, check out [how to run WPS and WRF](https://github.com/TokyoTechGUC/miniguc/wiki/Running-WRF)
+* Once you have downloaded all the data, check out [how to run WPS and WRF](https://github.com/TokyoTechGUC/miniguc/wiki/Running-WRF)
+* If you want to include urban parameters into the model, check urban parameters installation guide [[Link](https://github.com/TokyoTechGUC/miniguc/wiki/Urban-Params)]
 
 ## 🍬 Utility Scripts
 * Data visualization [[Link](https://github.com/TokyoTechGUC/miniguc/wiki/Visualization)]
