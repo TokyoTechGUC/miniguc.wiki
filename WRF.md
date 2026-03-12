@@ -176,20 +176,10 @@ export PATH=$DIR/mpich/bin:$PATH
 
 ### zlib
 #### Command
-* x86
 ```
 tar xzvf zlib-1.2.11.tar.gz
 cd zlib-1.2.11
 ./configure --prefix=$DIR/grib2
-make -j 4 
-make install
-cd ..
-```
-* ARM
-```
-tar xzvf zlib-1.2.11.tar.gz
-cd zlib-1.2.11
-./configure --prefix=$DIR/grib2 --build=arm
 make -j 4 
 make install
 cd ..
@@ -264,7 +254,6 @@ cd ..
 
 ### netcdf-c
 #### Command
-* x86
 ```
 tar xzvf netcdf-c-4.8.1.tar.gz
 cd netcdf-c-4.8.1
@@ -272,19 +261,6 @@ CPPFLAGS=-I$DIR/grib2/include LDFLAGS=-L$DIR/grib2/lib ./configure \
 --prefix=$DIR/netcdf --with-hdf5=$DIR/grib2 --disable-dap \
 --enable-netcdf-4 --enable-netcdf4 --enable-shared --enable-static \
 --enable-large-file-tests  --enable-hdf5 --enable-nczarr
-make -j 4
-make install
-libtool --finish $DIR/netcdf/lib
-cd ..
-```
-* ARM
-```
-tar xzvf netcdf-c-4.8.1.tar.gz
-cd netcdf-c-4.8.1
-CPPFLAGS=-I$DIR/grib2/include LDFLAGS=-L$DIR/grib2/lib ./configure \
---prefix=$DIR/netcdf --with-hdf5=$DIR/grib2 --disable-dap \
---enable-netcdf-4 --enable-netcdf4 --enable-shared --enable-static \
---enable-large-file-tests  --enable-hdf5 --enable-nczarr --build=arm
 make -j 4
 make install
 libtool --finish $DIR/netcdf/lib
@@ -307,7 +283,7 @@ to this (yes, now you are allowed to change it)
 export CPPFLAGS="-I$DIR/netcdf/include -I$DIR/grib2/include"
 export LDFLAGS="-L$DIR/netcdf/lib -L$DIR/grib2/lib"
 export LD_LIBRARY_PATH=$DIR/netcdf/lib:$DIR/grib2/lib:$LD_LIBRARY_PATH
-export LIBS="-lnetcdf -lz -lhdf5_hl -lhdf5 -lm"
+export LIBS=$(nc-config --libs)
 ```
 * Don't forget to update the config
 ```
@@ -315,7 +291,6 @@ source ~/.bashrc
 ```
 
 #### Command
-* x86
 ```
 tar xzvf netcdf-fortran-4.5.4.tar.gz
 cd netcdf-fortran-4.5.4
@@ -327,19 +302,6 @@ make -j 4
 make install
 cd ..
 ```
-* ARM
-```
-tar xzvf netcdf-fortran-4.5.4.tar.gz
-cd netcdf-fortran-4.5.4
-CPPFLAGS="-I$DIR/netcdf/include -I$DIR/grib2/include" \
-LDFLAGS="-L$DIR/netcdf/lib -L$DIR/grib2/lib" \
-./configure --prefix=$DIR/netcdf --enable-shared --enable-static \
---enable-large-file-tests --disable-fortran-type-check --build=arm
-make -j 4
-make install
-cd ..
-```
-
 ### Cleanup
 * Remove all packages
 ```
