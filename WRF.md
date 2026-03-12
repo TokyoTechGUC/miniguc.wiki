@@ -1,7 +1,9 @@
 # ⚙️ Setting Up WRF
 Everything will be followed from https://www2.mmm.ucar.edu/wrf/OnLineTutorial/compilation_tutorial.php
 
-The installation sometimes will be different between `x86` and `ARM` architecture. To really simplify things, follow **x86 for Windows/Linux** and **ARM for macOS**. (More accurately, please check your CPU architecture)
+The installation sometimes will be different between `x86` and `ARM` architecture.
+* ✅ x86 is fully supported in this instruction.
+* ⚠️ ARM is not properly tested yet for this installation instructions, please check other sources for it.
 
 The instructions herein have been successfully implemented in Ubuntu 24.04. Read carefully the bash scripts to know the versions of the to-be-installed prerequisites.
 
